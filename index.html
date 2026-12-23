@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas Countdown 🎄</title>
+<style>
+  :root { --red:#ff334f; --green:#19d98b; --glass:rgba(255,255,255,.075); }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; min-height:100vh; overflow:hidden; color:#fff;
+    font-family:Inter,Segoe UI,Arial,sans-serif;
+    background:radial-gradient(ellipse at 50% 15%,#173b32 0%,#091712 38%,#05070a 75%);
+    display:flex; align-items:center; justify-content:center; text-align:center;
+  }
+  .glow { position:fixed; width:440px;height:440px;border-radius:50%;filter:blur(100px);opacity:.2;pointer-events:none; }
+  .glow.one {background:#16bb78;top:-180px;left:-120px}
+  .glow.two {background:#e32645;right:-170px;bottom:-180px}
+  .card { position:relative; z-index:2; width:min(900px,92vw); padding:45px 24px; }
+  .eyebrow { color:#b8d8c8; letter-spacing:5px; text-transform:uppercase; font-size:12px; }
+  h1 { font-size:clamp(42px,8vw,82px); line-height:1; margin:18px 0 12px; letter-spacing:-3px; }
+  h1 span { color:var(--red); }
+  .subtitle { color:#b9c9c1; font-size:17px; margin-bottom:38px; }
+  .countdown { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+  .unit { padding:24px 12px; background:var(--glass); border:1px solid rgba(255,255,255,.12); border-radius:20px; backdrop-filter:blur(15px); box-shadow:0 12px 40px #0003; }
+  .number { font-size:clamp(32px,6vw,65px); font-weight:800; font-variant-numeric:tabular-nums; color:#fff; }
+  .label { color:#9fb6aa; text-transform:uppercase; font-size:11px; letter-spacing:2px; margin-top:8px; }
+  .message { margin-top:35px; color:#d5e7dd; font-size:15px; }
+  .tree { font-size:26px; margin-top:20px; filter:drop-shadow(0 0 12px #20d58a); }
+  footer { margin-top:40px; font-size:11px; letter-spacing:2px; color:#63766b; }
+  .snow { position:fixed; top:-15px; color:#fff; opacity:.7; animation:fall linear infinite; pointer-events:none; z-index:1; }
+  @keyframes fall { to { transform:translateY(110vh) translateX(30px) rotate(360deg); } }
+  @media(max-width:550px) { .card{padding:25px 8px} .countdown{gap:8px} .unit{padding:18px 5px;border-radius:14px} .label{font-size:9px;letter-spacing:1px} .subtitle{font-size:14px} }
+</style>
+</head>
+<body>
+<div class="glow one"></div><div class="glow two"></div>
+<main class="card">
+  <div class="eyebrow">The most magical time of the year</div>
+  <h1>Vánoce <span>2026</span></h1>
+  <div class="subtitle">Už jen chvíli… a kouzlo Vánoc je zpět 🎄</div>
+  <section class="countdown" aria-label="Odpočet do Vánoc">
+    <div class="unit"><div class="number" id="days">000</div><div class="label">Dní</div></div>
+    <div class="unit"><div class="number" id="hours">00</div><div class="label">Hodin</div></div>
+    <div class="unit"><div class="number" id="minutes">00</div><div class="label">Minut</div></div>
+    <div class="unit"><div class="number" id="seconds">00</div><div class="label">Sekund</div></div>
+  </section>
+  <div class="message" id="message">Odpočítáváme do 24. prosince 2026, 00:00 ✨</div>
+  <div class="tree">🎄 ✨ 🎁 ✨ 🎄</div>
+  <footer>MADE WITH CHRISTMAS MAGIC</footer>
+</main>
+<script>
+  // Český čas: Vánoce začínají 24. 12. 2027 v 00:00.
+  const target = new Date("2026-12-24T00:00:00+01:00").getTime();
+  function update() {
+    let diff = Math.max(0, target - Date.now());
+    const d = Math.floor(diff / 86400000); diff %= 86400000;
+    const h = Math.floor(diff / 3600000); diff %= 3600000;
+    const m = Math.floor(diff / 60000); diff %= 60000;
+    const s = Math.floor(diff / 1000);
+    document.getElementById("days").textContent = String(d).padStart(3,"0");
+    document.getElementById("hours").textContent = String(h).padStart(2,"0");
+    document.getElementById("minutes").textContent = String(m).padStart(2,"0");
+    document.getElementById("seconds").textContent = String(s).padStart(2,"0");
+    if (target - Date.now() <= 0) document.getElementById("message").textContent = "🎄 Veselé Vánoce! 🎁";
+  }
+  update(); setInterval(update,1000);
+  for(let i=0;i<55;i++){
+    const flake=document.createElement("div"); flake.className="snow";
+    flake.textContent=Math.random()>.5?"❄":"·";
+    flake.style.left=Math.random()*100+"vw";
+    flake.style.fontSize=(8+Math.random()*14)+"px";
+    flake.style.animationDuration=(7+Math.random()*15)+"s";
+    flake.style.animationDelay=(-Math.random()*20)+"s";
+    document.body.appendChild(flake);
+  }
+</script>
+</body>
+</html>
